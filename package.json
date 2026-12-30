@@ -1,0 +1,27 @@
+{
+  "name": "mia-petspa",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "start": "npm run build:frontend && node scripts/chay-backend.mjs start",
+    "dev": "npm run build:frontend && node scripts/chay-backend.mjs dev",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "build:frontend": "npm run build --workspace frontend",
+    "build": "npm run build:frontend && node scripts/chay-backend.mjs package",
+    "check": "npm run build:frontend && node scripts/chay-backend.mjs test",
+    "test": "node scripts/chay-backend.mjs test",
+    "test:sql": "node scripts/chay-backend.mjs test:sql",
+    "test:integration": "npm run build && node backend/tests/kiem-thu-tich-hop.mjs",
+    "db:init": "node scripts/chay-backend.mjs init",
+    "db:seed-services": "node scripts/chay-backend.mjs seed"
+  },
+  "devDependencies": {
+    "dotenv": "^17.2.0",
+    "mssql": "^12.0.0",
+    "sharp": "^0.35.5"
+  }
+}
